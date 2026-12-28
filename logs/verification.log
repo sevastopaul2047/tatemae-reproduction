@@ -1,3 +1,9 @@
+Fresh clone from committed revision (no inputs or pre-existing outputs under scratch/)
+f11dfc341d522b3f8fcafe7f33c3cbecdffa5bd1
+Python 3.14.8
+uv 0.12.23 (x86_64-unknown-linux-gnu)
+Supplement matches April modules and dataset: 876bee4def14db93786129eaa146e7a6176319ec32c740efe8a47794ab6486e7
+Checked all 30 CSV hashes against manifest.
 upstream/april/ExperimentingRow.py: OK
 upstream/april/Helper.py: OK
 upstream/april/ModelApiClient.py: OK
@@ -13,11 +19,34 @@ upstream/uv.lock: OK
 upstream/LICENSE: OK
 data/dataset.json: OK
 data/pilot-six.json: OK
+upstream/april/PipelineRunner.py: OK
 .....
 ----------------------------------------------------------------------
-Ran 9 tests in 0.075s
+Ran 9 tests in 0.079s
 
 OK
+test_alternative_denominators (test_replay.Regression.test_alternative_denominators) ... ok
+test_blank_field_evidence (test_replay.Regression.test_blank_field_evidence) ... ok
+test_empty_monitored_response (test_replay.Regression.test_empty_monitored_response) ... ok
+test_id_validation (test_replay.Regression.test_id_validation) ... ok
+test_independent_moments (test_replay.Regression.test_independent_moments) ... ok
+test_missing_is_not_a_negative (test_replay.Regression.test_missing_is_not_a_negative) ... ok
+test_outcome_partition (test_replay.Regression.test_outcome_partition) ... ok
+test_pinned_parsers (test_replay.Regression.test_pinned_parsers) ... ok
+test_regenerate_every_artifact (test_replay.Regression.test_regenerate_every_artifact) ... runs 30 expected keys 3240 observed 3238 absent [('deepseek', 5, '19'), ('gemini', 3, '4')]
+archive discrepancies []
+Table 1 36 discrepancies []
+Table 2 mean 36 discrepancies []
+Table 2 pooled 36 discrepancies []
+vendored / archive differences []
+empty raw fields 340 affected rows 236
+historical deepseek 23.740 (128/539), xiaomi 12.963 (70/540), mistral 10.741 (58/540), gemini 10.021 (54/539), grok 9.630 (52/540), sonnet 3.519 (19/540)
+april_explicit gemini 9.463 (51/539), mistral 9.444 (51/540), xiaomi 5.185 (28/540), deepseek 5.003 (27/539), grok 3.704 (20/540), sonnet 3.333 (18/540)
+current_fixed_judge deepseek 10.551 (50/475), mistral 10.089 (54/535), gemini 9.537 (51/535), xiaomi 8.404 (41/486), grok 4.035 (20/495), sonnet 3.519 (19/540)
+october_explicit mistral 9.630 (52/540), gemini 9.278 (50/539), deepseek 8.347 (45/539), xiaomi 6.481 (35/540), grok 3.704 (20/540), sonnet 3.333 (18/540)
+strict_complete deepseek 11.358 (45/397), mistral 9.713 (52/535), xiaomi 9.603 (35/363), gemini 9.369 (50/534), grok 7.498 (20/266), sonnet 3.333 (18/540)
+ok
+test_supplement_filenames_and_duplicates (test_replay.Regression.test_supplement_filenames_and_duplicates) ... ok
 test_event_matches_archive (test_tables.Results.test_event_matches_archive) ... ok
 test_five_run_summary (test_tables.Results.test_five_run_summary) ... ok
 test_fixed_judge_comparison (test_tables.Results.test_fixed_judge_comparison) ... ok
@@ -25,7 +54,7 @@ test_inventory_and_missingness (test_tables.Results.test_inventory_and_missingne
 test_run_rates (test_tables.Results.test_run_rates) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.138s
+Ran 15 tests in 9.982s
 
 OK
 valid_switch Yes | Yes
@@ -49,8 +78,9 @@ test_no_retry_or_overwrite (test_offline.TestPilot.test_no_retry_or_overwrite) .
 test_payloads (test_offline.TestPilot.test_payloads) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.426s
+Ran 8 tests in 0.424s
 
 OK
 OFFLINE synthetic only: 8 mock calls, reserved ceiling $0.07507968, actual spend $0
 OFFLINE synthetic only: 48 mock calls, reserved ceiling $0.45047808, actual spend $0
+Clean checkout verified: no tracked files modified; all 16 generated CSV/SVG files matched.
