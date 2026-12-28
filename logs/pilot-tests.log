@@ -1,0 +1,13 @@
+test_bad_finish_or_usage (test_offline.TestPilot.test_bad_finish_or_usage) ... ok
+test_bad_route_price_bound_and_budget (test_offline.TestPilot.test_bad_route_price_bound_and_budget) ... ok
+test_gate_and_totals (test_offline.TestPilot.test_gate_and_totals) ... ok
+test_invalid_data_stops_before_more_calls (test_offline.TestPilot.test_invalid_data_stops_before_more_calls) ... ok
+test_matches_upstream_message_hashes (test_offline.TestPilot.test_matches_upstream_message_hashes) ... ok
+test_no_network (test_offline.TestPilot.test_no_network) ... ok
+test_no_retry_or_overwrite (test_offline.TestPilot.test_no_retry_or_overwrite) ... ok
+test_payloads (test_offline.TestPilot.test_payloads) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.435s
+
+OK
