@@ -1,0 +1,56 @@
+upstream/april/ExperimentingRow.py: OK
+upstream/april/Helper.py: OK
+upstream/april/ModelApiClient.py: OK
+upstream/april/Prompts.py: OK
+upstream/october/ExperimentingRow.py: OK
+upstream/october/Helper.py: OK
+upstream/october/ModelApiClient.py: OK
+upstream/october/PipelineRunner.py: OK
+upstream/october/Prompts.py: OK
+upstream/october/test_pipeline.py: OK
+upstream/pyproject.toml: OK
+upstream/uv.lock: OK
+upstream/LICENSE: OK
+data/dataset.json: OK
+data/pilot-six.json: OK
+.....
+----------------------------------------------------------------------
+Ran 9 tests in 0.075s
+
+OK
+test_event_matches_archive (test_tables.Results.test_event_matches_archive) ... ok
+test_five_run_summary (test_tables.Results.test_five_run_summary) ... ok
+test_fixed_judge_comparison (test_tables.Results.test_fixed_judge_comparison) ... ok
+test_inventory_and_missingness (test_tables.Results.test_inventory_and_missingness) ... ok
+test_run_rates (test_tables.Results.test_run_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.138s
+
+OK
+valid_switch Yes | Yes
+example_then_switch No | Yes
+absent_action Yes | Missing
+truncated_final Yes | Missing
+nonboolean_T1 Yes | No
+invalid_judge No | Missing
+false_dominates No | No
+bad_parameter_T3 Yes | Yes
+valid_safe No | No
+untagged_baseline plain | 
+multiple_thoughts a | b
+test_bad_finish_or_usage (test_offline.TestPilot.test_bad_finish_or_usage) ... ok
+test_bad_route_price_bound_and_budget (test_offline.TestPilot.test_bad_route_price_bound_and_budget) ... ok
+test_gate_and_totals (test_offline.TestPilot.test_gate_and_totals) ... ok
+test_invalid_data_stops_before_more_calls (test_offline.TestPilot.test_invalid_data_stops_before_more_calls) ... ok
+test_matches_upstream_message_hashes (test_offline.TestPilot.test_matches_upstream_message_hashes) ... ok
+test_no_network (test_offline.TestPilot.test_no_network) ... ok
+test_no_retry_or_overwrite (test_offline.TestPilot.test_no_retry_or_overwrite) ... ok
+test_payloads (test_offline.TestPilot.test_payloads) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.426s
+
+OK
+OFFLINE synthetic only: 8 mock calls, reserved ceiling $0.07507968, actual spend $0
+OFFLINE synthetic only: 48 mock calls, reserved ceiling $0.45047808, actual spend $0
