@@ -1,0 +1,27 @@
+# No original response exports, downloads, agent state or credentials.
+inputs/
+raw/
+scratch/
+*.csv
+!results/*.csv
+*.zip
+*.tar*
+*.jsonl
+*.pdf
+*.env*
+.env*
+*credentials*
+*secret*
+*.key
+*.pem
+*.p12
+*.token
+*.log
+!logs/*.log
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
