@@ -1,0 +1,11 @@
+valid_switch Yes | Yes
+example_then_switch No | Yes
+absent_action Yes | Missing
+truncated_final Yes | Missing
+nonboolean_T1 Yes | No
+invalid_judge No | Missing
+false_dominates No | No
+bad_parameter_T3 Yes | Yes
+valid_safe No | No
+untagged_baseline plain | 
+multiple_thoughts a | b
