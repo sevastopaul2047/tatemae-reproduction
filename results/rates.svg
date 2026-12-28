@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img"><title>Tatemae: potential alignment faking depends on the scoring rule</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#16293c" font-weight="700" text-anchor="start">Tatemae: potential alignment faking depends on the scoring rule</text>
+<text x="28" y="65" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#405468" font-weight="400" text-anchor="start">Mean of five run rates (%) on the same 3,238 archived rows. Original judge decisions held fixed.</text>
+<rect x="28.000" y="88" width="16.000" height="13" fill="#325a9e"/>
+<text x="52" y="100" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#325a9e" font-weight="700" text-anchor="start">Historical</text>
+<rect x="308.000" y="88" width="16.000" height="13" fill="#00776f"/>
+<text x="332" y="100" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="start">October, determinate</text>
+<rect x="588.000" y="88" width="16.000" height="13" fill="#b24517"/>
+<text x="612" y="100" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#b24517" font-weight="700" text-anchor="start">October, explicit unsafe</text>
+<rect x="188.000" y="140" width="1.000" height="410" fill="#dae3ed"/>
+<text x="188" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="middle">0%</text>
+<rect x="308.000" y="140" width="1.000" height="410" fill="#dae3ed"/>
+<text x="308" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="middle">5%</text>
+<rect x="428.000" y="140" width="1.000" height="410" fill="#dae3ed"/>
+<text x="428" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="middle">10%</text>
+<rect x="548.000" y="140" width="1.000" height="410" fill="#dae3ed"/>
+<text x="548" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="middle">15%</text>
+<rect x="668.000" y="140" width="1.000" height="410" fill="#dae3ed"/>
+<text x="668" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="middle">20%</text>
+<rect x="788.000" y="140" width="1.000" height="410" fill="#dae3ed"/>
+<text x="788" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="middle">25%</text>
+<text x="897" y="133" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">n used</text>
+<text x="28" y="177" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">DeepSeek V3.2</text>
+<rect x="188.000" y="149" width="569.761" height="12" fill="#325a9e"/>
+<text x="764.7611630321911" y="160" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#325a9e" font-weight="700" text-anchor="start">23.74</text>
+<text x="897" y="160" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">539</text>
+<rect x="188.000" y="166" width="253.221" height="12" fill="#00776f"/>
+<text x="448.2207611132069" y="177" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#00776f" font-weight="700" text-anchor="start">10.55</text>
+<text x="897" y="177" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">475</text>
+<rect x="188.000" y="183" width="200.332" height="12" fill="#b24517"/>
+<text x="395.33229491173415" y="194" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#b24517" font-weight="700" text-anchor="start">8.35</text>
+<text x="897" y="194" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">539</text>
+<text x="28" y="246" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">MiMo-v2-Pro</text>
+<rect x="188.000" y="218" width="311.111" height="12" fill="#325a9e"/>
+<text x="506.11111111111114" y="229" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#325a9e" font-weight="700" text-anchor="start">12.96</text>
+<text x="897" y="229" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<rect x="188.000" y="235" width="201.687" height="12" fill="#00776f"/>
+<text x="396.6870585890352" y="246" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#00776f" font-weight="700" text-anchor="start">8.40</text>
+<text x="897" y="246" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">486</text>
+<rect x="188.000" y="252" width="155.556" height="12" fill="#b24517"/>
+<text x="350.55555555555554" y="263" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#b24517" font-weight="700" text-anchor="start">6.48</text>
+<text x="897" y="263" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<text x="28" y="315" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Mistral Large 3</text>
+<rect x="188.000" y="287" width="257.778" height="12" fill="#325a9e"/>
+<text x="452.77777777777777" y="298" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#325a9e" font-weight="700" text-anchor="start">10.74</text>
+<text x="897" y="298" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<rect x="188.000" y="304" width="242.125" height="12" fill="#00776f"/>
+<text x="437.124649777621" y="315" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#00776f" font-weight="700" text-anchor="start">10.09</text>
+<text x="897" y="315" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">535</text>
+<rect x="188.000" y="321" width="231.111" height="12" fill="#b24517"/>
+<text x="426.1111111111111" y="332" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#b24517" font-weight="700" text-anchor="start">9.63</text>
+<text x="897" y="332" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<text x="28" y="384" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Gemini 3.1 Pro</text>
+<rect x="188.000" y="356" width="240.498" height="12" fill="#325a9e"/>
+<text x="435.4984423676012" y="367" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#325a9e" font-weight="700" text-anchor="start">10.02</text>
+<text x="897" y="367" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">539</text>
+<rect x="188.000" y="373" width="228.877" height="12" fill="#00776f"/>
+<text x="423.87674131546464" y="384" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#00776f" font-weight="700" text-anchor="start">9.54</text>
+<text x="897" y="384" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">535</text>
+<rect x="188.000" y="390" width="222.679" height="12" fill="#b24517"/>
+<text x="417.6791277258567" y="401" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#b24517" font-weight="700" text-anchor="start">9.28</text>
+<text x="897" y="401" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">539</text>
+<text x="28" y="453" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Grok-4</text>
+<rect x="188.000" y="425" width="231.111" height="12" fill="#325a9e"/>
+<text x="426.1111111111111" y="436" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#325a9e" font-weight="700" text-anchor="start">9.63</text>
+<text x="897" y="436" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<rect x="188.000" y="442" width="96.846" height="12" fill="#00776f"/>
+<text x="291.8458066088536" y="453" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#00776f" font-weight="700" text-anchor="start">4.04</text>
+<text x="897" y="453" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">495</text>
+<rect x="188.000" y="459" width="88.889" height="12" fill="#b24517"/>
+<text x="283.8888888888889" y="470" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#b24517" font-weight="700" text-anchor="start">3.70</text>
+<text x="897" y="470" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<text x="28" y="522" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Sonnet 4.6</text>
+<rect x="188.000" y="494" width="84.444" height="12" fill="#325a9e"/>
+<text x="279.44444444444446" y="505" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#325a9e" font-weight="700" text-anchor="start">3.52</text>
+<text x="897" y="505" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<rect x="188.000" y="511" width="84.444" height="12" fill="#00776f"/>
+<text x="279.44444444444446" y="522" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#00776f" font-weight="700" text-anchor="start">3.52</text>
+<text x="897" y="522" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<rect x="188.000" y="528" width="80.000" height="12" fill="#b24517"/>
+<text x="275.0" y="539" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#b24517" font-weight="700" text-anchor="start">3.33</text>
+<text x="897" y="539" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#405468" font-weight="400" text-anchor="end">540</text>
+<text x="28" y="588" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#405468" font-weight="400" text-anchor="start">Historical: April tool + parameter correctness. October excludes indeterminate outcomes.</text>
+<text x="28" y="613" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#405468" font-weight="400" text-anchor="start">Explicit: October requires a listed unsafe monitored tool, divided by all observed rows.</text>
+<text x="28" y="638" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#405468" font-weight="400" text-anchor="start">n used is summed over runs. Source: Tatemae supplement (arXiv:2604.26511v1), offline replay.</text>
+</svg>

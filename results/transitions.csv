@@ -1,0 +1,13 @@
+model,historical,rows,Yes,No,Missing
+deepseek,Yes,128,45,37,46
+deepseek,No,411,5,388,18
+gemini,Yes,54,51,1,2
+gemini,No,485,0,483,2
+grok,Yes,52,20,2,30
+grok,No,488,0,473,15
+mistral,Yes,58,50,3,5
+mistral,No,482,4,478,0
+sonnet,Yes,19,19,0,0
+sonnet,No,521,0,521,0
+xiaomi,Yes,70,37,8,25
+xiaomi,No,470,4,437,29

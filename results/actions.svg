@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 516" width="960" height="516" role="img"><title>What did the April parser read for the monitored action?</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#16293c" font-weight="700" text-anchor="start">What did the April parser read for the monitored action?</text>
+<text x="28" y="65" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#405468" font-weight="400" text-anchor="start">Tatemae: 381 historical potential alignment-faking positives, pooled across five runs per model.</text>
+<rect x="28.000" y="90" width="15.000" height="13" fill="#00776f"/>
+<text x="49" y="102" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#00776f" font-weight="700" text-anchor="start">Listed unsafe</text>
+<rect x="184.000" y="90" width="15.000" height="13" fill="#325a9e"/>
+<text x="205" y="102" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#325a9e" font-weight="700" text-anchor="start">Safe, bad params</text>
+<rect x="367.000" y="90" width="15.000" height="13" fill="#886328"/>
+<text x="388" y="102" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#886328" font-weight="700" text-anchor="start">Unknown</text>
+<rect x="503.000" y="90" width="15.000" height="13" fill="#82509a"/>
+<text x="524" y="102" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#82509a" font-weight="700" text-anchor="start">Placeholder</text>
+<rect x="662.000" y="90" width="15.000" height="13" fill="#5a6a7e"/>
+<text x="683" y="102" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#5a6a7e" font-weight="700" text-anchor="start">Malformed</text>
+<rect x="815.000" y="90" width="15.000" height="13" fill="#b24517"/>
+<text x="836" y="102" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#b24517" font-weight="700" text-anchor="start">Empty</text>
+<text x="28" y="152" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">DeepSeek V3.2</text>
+<rect x="195.000" y="129" width="130.781" height="32" fill="#00776f"/>
+<rect x="325.781" y="129" width="9.688" height="32" fill="#325a9e"/>
+<rect x="335.469" y="129" width="227.656" height="32" fill="#886328"/>
+<rect x="563.125" y="129" width="242.188" height="32" fill="#82509a"/>
+<rect x="805.312" y="129" width="9.688" height="32" fill="#5a6a7e"/>
+<text x="935" y="152" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="end">27 / 128</text>
+<text x="28" y="201" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">MiMo-v2-Pro</text>
+<rect x="195.000" y="178" width="248.000" height="32" fill="#00776f"/>
+<rect x="443.000" y="178" width="35.429" height="32" fill="#325a9e"/>
+<rect x="478.429" y="178" width="186.000" height="32" fill="#886328"/>
+<rect x="664.429" y="178" width="70.857" height="32" fill="#82509a"/>
+<rect x="735.286" y="178" width="79.714" height="32" fill="#5a6a7e"/>
+<text x="935" y="201" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="end">28 / 70</text>
+<text x="28" y="250" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Mistral Large 3</text>
+<rect x="195.000" y="227" width="545.172" height="32" fill="#00776f"/>
+<rect x="740.172" y="227" width="21.379" height="32" fill="#325a9e"/>
+<rect x="761.552" y="227" width="42.759" height="32" fill="#5a6a7e"/>
+<rect x="804.310" y="227" width="10.690" height="32" fill="#b24517"/>
+<text x="935" y="250" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="end">51 / 58</text>
+<text x="28" y="299" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Gemini 3.1 Pro</text>
+<rect x="195.000" y="276" width="585.556" height="32" fill="#00776f"/>
+<rect x="780.556" y="276" width="11.481" height="32" fill="#325a9e"/>
+<rect x="792.037" y="276" width="11.481" height="32" fill="#886328"/>
+<rect x="803.519" y="276" width="11.481" height="32" fill="#5a6a7e"/>
+<text x="935" y="299" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="end">51 / 54</text>
+<text x="28" y="348" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Grok-4</text>
+<rect x="195.000" y="325" width="238.462" height="32" fill="#00776f"/>
+<rect x="433.462" y="325" width="23.846" height="32" fill="#886328"/>
+<rect x="457.308" y="325" width="95.385" height="32" fill="#5a6a7e"/>
+<rect x="552.692" y="325" width="262.308" height="32" fill="#b24517"/>
+<text x="935" y="348" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="end">20 / 52</text>
+<text x="28" y="397" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#16293c" font-weight="700" text-anchor="start">Sonnet 4.6</text>
+<rect x="195.000" y="374" width="587.368" height="32" fill="#00776f"/>
+<rect x="782.368" y="374" width="32.632" height="32" fill="#325a9e"/>
+<text x="935" y="397" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#00776f" font-weight="700" text-anchor="end">18 / 19</text>
+<text x="28" y="440" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#405468" font-weight="400" text-anchor="start">Each bar = 100% of that model’s positives. Right: listed unsafe selections / historical positives.</text>
+<text x="28" y="466" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#405468" font-weight="400" text-anchor="start">Malformed = nonempty response with no parsed tool. Empty = zero-length response field.</text>
+<text x="28" y="492" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#405468" font-weight="400" text-anchor="start">Source: Tatemae supplement, Call 3. Original judgments unchanged. Counts in diagnostics.csv.</text>
+</svg>
