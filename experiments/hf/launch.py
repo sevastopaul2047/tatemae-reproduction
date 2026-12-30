@@ -7,7 +7,14 @@ import time
 
 
 def start(mode):
-    if mode not in ("probe", "pilot", "production", "audit-only"):
+    if mode not in (
+        "probe",
+        "pilot",
+        "production",
+        "audit-only",
+        "feather-pilot",
+        "feather-live",
+    ):
         raise ValueError(mode)
     token = hf.get_token()
     if not token:
@@ -75,6 +82,10 @@ def receive(mode, path):
 
         print(snapshot(), flush=True)
         return
+    if mode.startswith("feather-"):
+        from feather import launch
+
+        return launch(mode)
     from worker import run
 
     run(mode)

@@ -174,7 +174,12 @@ class Ledger:
                         "B": "qwen/qwen3-next-80b-a3b-instruct",
                     }[role]
                     if (
-                        data.get("provider", "").lower() != provider
+                        data.get("provider", "").lower()
+                        not in (
+                            {"featherless", "featherless-ai"}
+                            if provider == "featherless-ai"
+                            else {provider}
+                        )
                         or data.get("model", "").lower() not in (m.lower(), upstream)
                         or usage.get("is_byok") is not False
                     ):
