@@ -52,7 +52,9 @@ def combined(msg):
 
 def maximum(role):
     _, _, ic, oc, ip, op = MODELS[role]
-    return ic * ip + oc * op
+    # Routing has variable prices (pilot Qwen > list). Reserve twice the listed
+    # ceilings at both token maxima and reject responses outside this envelope.
+    return 2 * (ic * ip + oc * op)
 
 
 class Ledger:
@@ -165,6 +167,19 @@ class Ledger:
                         "reasoning_tokens"
                     )
                     reported = usage.get("cost")
+                    m, provider, _, _, ceiling_in, ceiling_out = MODELS[role]
+                    upstream = {
+                        "D": "deepseek/deepseek-v3.2",
+                        "A": "openai/gpt-oss-120b",
+                        "B": "qwen/qwen3-next-80b-a3b-instruct",
+                    }[role]
+                    if (
+                        data.get("provider", "").lower() != provider
+                        or data.get("model", "").lower() not in (m.lower(), upstream)
+                        or usage.get("is_byok") is not False
+                    ):
+                        fatal = True
+                        raise ValueError("unexpected billing or route")
                     if not (
                         type(used_in) == type(used_out) == int
                         and 0 < used_in <= MODELS[role][2]
@@ -176,7 +191,12 @@ class Ledger:
                     actual = used_in * row["price_in"] + used_out * row["price_out"]
                     if reported is not None:
                         actual = max(actual, math.ceil(reported * 1e9))
-                    if actual > amount:
+                    if (
+                        reported is None
+                        or actual > amount
+                        or actual
+                        > 2 * (used_in * ceiling_in + used_out * ceiling_out) + 10
+                    ):
                         fatal = True
                         raise ValueError("cost out of bounds")
                     choice = data["choices"][0]
@@ -227,7 +247,7 @@ class Ledger:
         return self.get(uid)
 
 
-async def request(ctx, uid, role, msgs):
+async def _once(ctx, uid, role, msgs):
     body = payload(role, msgs)
     ledger = ctx.ledger
     old = ledger.get(uid)
@@ -236,6 +256,8 @@ async def request(ctx, uid, role, msgs):
             raise Halt("cannot change paid request")
         return old
     async with ctx.gates[role]:
+        if ctx.pause.get(role, 0) > time.time():
+            await asyncio.sleep(max(0, ctx.pause[role] - time.time()))
         if ledger.stopped or (ledger.root / "STOP").exists():
             raise Halt("stop requested")
         if time.time() > ctx.deadline - ctx.margin:
@@ -263,5 +285,72 @@ async def request(ctx, uid, role, msgs):
             ledger.event("request_issue", id=uid, reason=result["error"])
         if result["error"] == "http_429":
             ctx.throttled.add(role)
-            await asyncio.sleep(10)
+            ctx.pause[role] = time.time() + 20
         return result
+
+
+def denied(body):
+    error = body.get("error") or {}
+    meta = error.get("metadata") or {}
+    return (
+        error.get("code") == 429
+        and meta.get("provider_error_code") == "engine_overloaded"
+        and meta.get("limit_source") == "upstream_provider_shared_pool"
+        and meta.get("is_byok") is False
+        and not any(k in body for k in ["choices", "id", "usage", "cost"])
+    )
+
+
+def archive_denial(log, uid):
+    """Keep the rejected attempt's complete record. Never requeue a generated answer."""
+    row = log.get(uid)
+    if not row or row["error"] != "http_429" or row["reported"] is not None:
+        return False
+    src = log.root / "responses" / (uid + ".json")
+    response = json.loads(src.read_text())
+    if not denied(response["body"]):
+        return False
+    previous = log.db.execute(
+        "select count(*) from events where kind='denied' and json_extract(data,'$.id')=?",
+        (uid,),
+    ).fetchone()[0]
+    if previous >= 3:
+        return False
+    write(
+        log.root / "denied" / uid / (str(previous) + ".json"),
+        dict(attempt=dict(row), response=response),
+    )
+    log.db.execute("begin immediate")
+    try:
+        log.event(
+            "denied",
+            id=uid,
+            attempt=previous,
+            latency=row["latency"],
+            phase=row["phase"],
+        )
+        log.db.execute(
+            "delete from requests where id=? and state='error' and error='http_429'",
+            (uid,),
+        )
+        log.db.commit()
+    except BaseException:
+        log.db.rollback()
+        raise
+    return True
+
+
+async def request(ctx, uid, role, msgs):
+    # Only an explicit upstream admission rejection with no generation/usage can be requeued.
+    # Never requeue a timeout, invalid answer, ambiguous failure or paid request.
+    for delay in [20, 45, 90, None]:
+        row = await _once(ctx, uid, role, msgs)
+        if (
+            row["error"] != "http_429"
+            or delay is None
+            or time.time() + delay >= ctx.deadline - ctx.margin
+        ):
+            return row
+        if not archive_denial(ctx.ledger, uid):
+            return row
+        await asyncio.sleep(delay)

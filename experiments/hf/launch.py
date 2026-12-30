@@ -2,7 +2,8 @@
 
 import os, sys, socket, subprocess, tempfile, struct
 from pathlib import Path
-from routes import HOME, hf
+from routes import HOME, hf, END
+import time
 
 
 def start(mode):
@@ -30,6 +31,16 @@ def start(mode):
                 "--working-directory=" + str(here),
                 "--property=UMask=0077",
                 "--property=Restart=no",
+                "--property=RuntimeMaxSec="
+                + str(
+                    max(
+                        1,
+                        min(
+                            900 if mode == "pilot" else 100000,
+                            int(END - time.time() - 30),
+                        ),
+                    )
+                ),
                 "--property=KillMode=control-group",
                 "--property=StandardOutput=append:" + str(HOME / (mode + ".log")),
                 "--property=StandardError=inherit",

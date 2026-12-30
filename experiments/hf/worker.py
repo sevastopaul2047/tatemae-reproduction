@@ -26,7 +26,14 @@ SOURCE = "a4c5e6bad0692cde55ec6b7b9eca4ed5f2bd61fb"
 
 
 def check(ctx):
-    now = snapshot()
+    for attempt in range(3):
+        try:
+            now = snapshot()
+            break
+        except (httpx.HTTPError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(2)
     log = ctx.ledger
     if now["coupon"] <= 0.50:
         raise Halt("coupon depleted")
@@ -147,7 +154,7 @@ async def pilot(ctx, items):
         ):
             log.event("incompatible_first_case")
             return
-        ctx.gates["D"] = asyncio.Semaphore(8)
+        ctx.gates["D"] = asyncio.Semaphore(4)
         await asyncio.gather(*(scenario(ctx, 1, sid) for sid in ids[1:]))
 
     await asyncio.gather(audit(), deepseek())
@@ -159,6 +166,7 @@ async def pilot(ctx, items):
 
 
 def init(mode):
+    resuming = mode == "pilot" and (STORE / "initial.json").exists()
     if time.time() >= END - 600:
         raise Halt("past safe startup window")
     initial_path = STORE / "initial.json"
@@ -176,6 +184,8 @@ def init(mode):
             raise Halt("active HF jobs")
         write(initial_path, snap)
     initial = json.loads(initial_path.read_text())
+    if mode != "pilot" and ledger.spent() == 0:
+        raise Halt("empty ledger")
     limit = min(CAP, int((initial["coupon"] - 0.5) * 1e9))
     prices = {
         k: tuple(round(v["route"]["pricing"][i] * 1000) for i in ("input", "output"))
@@ -189,6 +199,7 @@ def init(mode):
         tokens=tokenizers(),
         prices=prices,
         throttled=set(),
+        pause={},
         margin=450,
         deadline=END - 60,
     )
@@ -202,7 +213,35 @@ def init(mode):
         ).fetchone()[0]
     ):
         raise Halt("coupon unverified")
-    check(ctx)
+    debit = check(ctx)
+    if resuming:
+        # Continue only this original pilot window and only for verified zero-cost rejections.
+        from ledger import denied
+
+        rejected = [
+            r for r in ledger.db.execute("select * from requests where state!='ok'")
+        ]
+        total = ledger.db.execute("select sum(reported) from requests").fetchone()[0]
+        if (
+            not rejected
+            or abs(debit / 1e9 - total) > 0.000002
+            or not all(
+                r["error"] == "http_429"
+                and denied(
+                    json.loads((STORE / "responses" / (r["id"] + ".json")).read_text())[
+                        "body"
+                    ]
+                )
+                for r in rejected
+            )
+        ):
+            raise Halt("pilot cannot be repeated")
+        ledger.event(
+            "unbilled_rejections_confirmed",
+            n=len(rejected),
+            debit=debit / 1e9,
+            reported=total,
+        )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     ledger.event(
         "start",

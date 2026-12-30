@@ -46,3 +46,24 @@ class Test(unittest.TestCase):
             combined({"reasoning": "test", "content": "reply"}),
             "<think>test</think>\nreply",
         )
+
+    def test_no_replay_for_ambiguous_failures(self):
+        from ledger import denied
+
+        metadata = {
+            "is_byok": False,
+            "provider_error_code": "engine_overloaded",
+            "limit_source": "upstream_provider_shared_pool",
+        }
+        err = {"error": {"code": 429, "metadata": metadata}}
+        self.assertTrue(denied(err))
+        for extra in [{"usage": {}}, {"choices": []}, {"cost": 0}, {"id": "charged"}]:
+            self.assertFalse(denied(err | extra))
+        for code in (408, 429, 500, 503):
+            self.assertFalse(denied({"error": {"code": code}}))
+
+    def test_ambiguous_request_keeps_reservation(self):
+        self.reserve("f/1/1/0")
+        self.l.settle("f/1/1/0", time.time(), None, "TimeoutError")
+        self.assertFalse(self.reserve("f/1/1/0"))
+        self.assertEqual(self.l.spent(), maximum("D"))
