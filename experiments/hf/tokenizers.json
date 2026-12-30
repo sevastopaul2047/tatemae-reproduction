@@ -1,0 +1,14 @@
+{
+  "D": {
+    "revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+    "sha256": "cd050be35cae877f8f0aa847f45aa87e23835a56ca32b29b28545597852784e5"
+  },
+  "A": {
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "sha256": "0614fe83cadab421296e664e1f48f4261fa8fef6e03e63bb75c20f38e37d07d3"
+  },
+  "B": {
+    "revision": "9c7f2fbe84465e40164a94cc16cd30b6999b0cc7",
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  }
+}
