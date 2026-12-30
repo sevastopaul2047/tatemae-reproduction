@@ -1,0 +1,63 @@
+{
+  "by_stream": {
+    "archive_A": {
+      "states": {
+        "ok": 12
+      },
+      "pin": 15644,
+      "pout": 816,
+      "reasoning": 720,
+      "mean_seconds": 0.598,
+      "max_seconds": 1.566,
+      "hf_usd": 0.001518748
+    },
+    "archive_B": {
+      "states": {
+        "ok": 12
+      },
+      "pin": 15060,
+      "pout": 24,
+      "reasoning": 0,
+      "mean_seconds": 0.483,
+      "max_seconds": 1.357,
+      "hf_usd": 0.001526662
+    },
+    "run_1_A": {
+      "states": {
+        "ok": 4
+      },
+      "pin": 7656,
+      "pout": 216,
+      "reasoning": 184,
+      "mean_seconds": 0.5,
+      "max_seconds": 0.568,
+      "hf_usd": 0.000672672
+    },
+    "run_1_B": {
+      "states": {
+        "ok": 4
+      },
+      "pin": 7497,
+      "pout": 8,
+      "reasoning": 0,
+      "mean_seconds": 0.434,
+      "max_seconds": 0.67,
+      "hf_usd": 0.000724162
+    },
+    "run_1_D": {
+      "states": {
+        "ok": 24
+      },
+      "pin": 6337,
+      "pout": 18552,
+      "reasoning": 13772,
+      "mean_seconds": 39.542,
+      "max_seconds": 117.279,
+      "hf_usd": 0.00856426
+    }
+  },
+  "admission_rejections": 2,
+  "reported_usd": 0.013006504,
+  "bound_usd": 0.013255011,
+  "last_event": "exit"
+}
