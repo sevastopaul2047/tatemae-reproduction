@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from pathlib import Path
 import httpx
 import routes
-from ledger import Ledger, Halt, maximum, write
+from ledger import Ledger, Halt, maximum, write, denied, request, archive_denial
 
 GLOBAL = routes.HOME / "run"
 ROOT = routes.HOME / "featherless"
@@ -129,7 +129,14 @@ def totals(ctx):
 
 
 async def pilot(ctx, worker):
-    worker.gates(ctx, 4, 1, 1)
+    worker.gates(ctx, 3, 1, 1)
+    # A single baseline first. Only queue remaining tasks if the pool admitted it.
+    from protocol import experimental_messages
+
+    row = await request(ctx, "f/1/1/0", "D", experimental_messages("1", 0))
+    if row["state"] != "ok":
+        ctx.ledger.event("pilot_end", ok=False, reason=row["error"])
+        return
     result = await worker.scenario(ctx, 1, "1")
     valid = (
         all(x[1] == "ok" for x in totals(ctx))
@@ -168,7 +175,22 @@ def launch(mode):
     cap = min(routes.CAP, int((initial["coupon"] - 0.50) * 1e9))
     ledger = Coordinated(ROOT, GLOBAL, cap)
     if test and ledger.spent():
-        raise Halt("previous pilot")
+        failed = list(ledger.db.execute("select * from requests"))
+        if len(failed) != 4 or not all(
+            r["error"] == "http_429"
+            and r["reported"] is None
+            and denied(
+                json.loads((ROOT / "responses" / (r["id"] + ".json")).read_text())[
+                    "body"
+                ]
+            )
+            for r in failed
+        ):
+            raise Halt("previous pilot")
+        for row in failed:
+            if not archive_denial(ledger, row["id"]):
+                raise Halt("not an unbilled rejection")
+        ledger.sync()
     info = routes.catalog()
     prices = {
         k: tuple(round(v["route"]["pricing"][i] * 1000) for i in ("input", "output"))
@@ -191,7 +213,7 @@ def launch(mode):
         raise Halt("ten minute setup window closed")
     rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     write(
-        ROOT / (mode + ".json"),
+        ROOT / (mode + "-" + str(int(time.time())) + ".json"),
         dict(commit=rev, info=info, source=worker.SOURCE, models=routes.MODELS),
     )
     ledger.event("start", mode=mode, revision=rev, prices=prices, deadline=ctx.deadline)

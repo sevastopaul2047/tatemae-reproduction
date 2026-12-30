@@ -299,7 +299,13 @@ def denied(body):
     meta = error.get("metadata") or {}
     return (
         error.get("code") == 429
-        and meta.get("provider_error_code") == "engine_overloaded"
+        and (
+            meta.get("provider_error_code") == "engine_overloaded"
+            or (
+                meta.get("provider_name") == "Featherless"
+                and meta.get("provider_error_code") == "capacity_exhausted"
+            )
+        )
         and meta.get("limit_source") == "upstream_provider_shared_pool"
         and meta.get("is_byok") is False
         and not any(k in body for k in ["choices", "id", "usage", "cost"])
