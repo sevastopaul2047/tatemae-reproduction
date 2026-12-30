@@ -67,7 +67,15 @@ class Coordinated(Ledger):
             ).fetchone()
             if old and old[0] != "F":
                 raise Halt("foreign accounting row")
-            if old and old[1] and not self.spent() and not extra:
+            if (
+                old
+                and old[1]
+                and not self.spent()
+                and not extra
+                and not self.db.execute(
+                    "select 1 from events where kind='denied'"
+                ).fetchone()
+            ):
                 raise Halt("missing local ledger")
             other = self.global_spend() - (old[1] if old else 0)
             if extra and (other + total > self.cap or total > LOCAL_CAP):
